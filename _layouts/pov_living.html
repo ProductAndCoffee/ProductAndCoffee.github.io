@@ -1,0 +1,83 @@
+---
+layout: default
+---
+
+<article class="pov-article">
+  <nav class="pov-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ site.baseurl }}/">Home</a> / <a href="{{ site.baseurl }}/pov/">POV</a> / <a href="{{ site.baseurl }}/pov/topics/{{ page.topic }}/">{{ page.topic_label | default: page.topic }}</a>
+  </nav>
+
+  <div class="pov-question-kicker">Durable Question &middot; {{ page.topic_label | default: page.topic }}</div>
+  <p class="pov-question-text">{{ page.question }}</p>
+
+  <h1 class="pov-detail-title">{{ page.position }}</h1>
+
+  <div class="pov-meta-bar">
+    <span>
+      <span class="pov-status-dot {% if page.status == 'tentative' %}is-tentative{% elsif page.status == 'withdrawn' %}is-withdrawn{% endif %}" aria-hidden="true"></span>
+      {{ page.status | default: "active" }}
+    </span>
+    {% if page.confidence %}<span>&middot; Confidence: {{ page.confidence }}</span>{% endif %}
+    {% if page.updated_at %}<span>&middot; Position updated {{ page.updated_at | date: "%b %-d, %Y" }}</span>{% endif %}
+    {% if page.evidence_refreshed_at %}<span>&middot; Evidence checked {{ page.evidence_refreshed_at | date: "%b %-d, %Y" }}</span>{% endif %}
+    {% if page.revisions %}<span>&middot; v{{ page.revisions | size }}</span>{% endif %}
+  </div>
+
+  {% if page.status == "withdrawn" and page.withdrawal_reason %}
+  <div class="pov-withdrawal-banner" role="note">
+    <strong>Position Withdrawn:</strong> {{ page.withdrawal_reason }}
+  </div>
+  {% endif %}
+
+  {% if page.implication %}
+  <aside class="pov-callout" aria-label="Practical implication">
+    <div class="pov-callout-label">Practical Implication</div>
+    <p class="pov-callout-body">{{ page.implication }}</p>
+  </aside>
+  {% endif %}
+
+  <section class="pov-block" aria-labelledby="argument-heading">
+    <h2 id="argument-heading" class="pov-block-heading">The Argument</h2>
+    <div class="pov-prose">
+      {{ content }}
+    </div>
+  </section>
+
+  {% if page.counterarguments and page.counterarguments.size > 0 %}
+  <section class="pov-block" aria-labelledby="counter-heading">
+    <h2 id="counter-heading" class="pov-block-heading">Counterargument &amp; Limiting Cases</h2>
+    <div class="pov-boxed-list">
+      <ul>
+        {% for item in page.counterarguments %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if page.conditions_that_change_answer and page.conditions_that_change_answer.size > 0 %}
+  <section class="pov-block" aria-labelledby="conditions-heading">
+    <h2 id="conditions-heading" class="pov-block-heading">Conditions That Change the Answer</h2>
+    <ul class="pov-clean-list">
+      {% for cond in page.conditions_that_change_answer %}
+      <li>
+        {% if cond.label %}<strong>{{ cond.label }}:</strong> {{ cond.detail }}{% else %}{{ cond }}{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if page.open_questions and page.open_questions.size > 0 %}
+  <section class="pov-block" aria-labelledby="open-question-heading">
+    <h2 id="open-question-heading" class="pov-block-heading">Open Question</h2>
+    {% for q in page.open_questions %}
+    <div class="pov-open-question">{{ q }}</div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% include pov-evidence-list.html evidence=page.evidence %}
+  {% include pov-revision-history.html revisions=page.revisions updated_at=page.updated_at %}
+</article>

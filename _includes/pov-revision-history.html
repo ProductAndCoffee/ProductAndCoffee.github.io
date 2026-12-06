@@ -1,0 +1,19 @@
+{% if include.revisions and include.revisions.size > 0 %}
+<section class="pov-block" aria-label="Revision History">
+  <details class="pov-revisions-details">
+    <summary class="pov-revisions-summary">
+      Revision History ({{ include.revisions | size }} {% if include.revisions.size == 1 %}version{% else %}versions{% endif %} &middot; Last updated {{ include.updated_at | date: "%b %-d, %Y" }})
+    </summary>
+    <ol class="pov-revisions-list">
+      {% for rev in include.revisions %}
+      <li class="pov-revision-entry">
+        <div class="pov-revision-head">
+          v{{ rev.version }} &middot; {{ rev.date | date: "%b %-d, %Y" }} &middot; {{ rev.change_type }}
+        </div>
+        <p class="pov-revision-summary">{{ rev.summary }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </details>
+</section>
+{% endif %}

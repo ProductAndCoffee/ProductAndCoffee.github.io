@@ -1,0 +1,28 @@
+---
+layout: default
+---
+
+<div class="portfolio-hero">
+  <nav class="portfolio-breadcrumb pov-breadcrumb-links" aria-label="Breadcrumb">
+    <a href="{{ site.baseurl }}/">Home</a> / <a href="{{ site.baseurl }}/pov/">POV</a> / {{ page.title }}
+  </nav>
+  <h1 class="portfolio-title">{{ page.title }}</h1>
+  {% if page.description %}
+  <p class="portfolio-lede">{{ page.description }}</p>
+  {% endif %}
+</div>
+
+{% assign topic_positions = site.pov_living | where: "topic", page.slug | sort: "updated_at" | reverse %}
+
+<section class="pov-section pov-section-first" aria-labelledby="topic-positions-heading">
+  <h2 id="topic-positions-heading" class="portfolio-section-title pov-section-heading">Living Positions ({{ topic_positions | size }})</h2>
+  <p class="pov-section-subtitle">Durable questions grounded strictly in {{ page.title }} evidence.</p>
+
+  {% if topic_positions.size > 0 %}
+    {% for item in topic_positions %}
+      {% include pov-living-row.html item=item %}
+    {% endfor %}
+  {% else %}
+    <p class="pov-living-implication">No published positions for this topic yet.</p>
+  {% endif %}
+</section>
