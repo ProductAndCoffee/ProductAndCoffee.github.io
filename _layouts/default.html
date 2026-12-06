@@ -6,6 +6,9 @@
       {% include site-header.html %}
       
       <main>
+        {% if page.pov %}
+        <p class="pov-ai-disclosure"><strong>AI disclosure.</strong> AI generates the points of view on this page using several sources from the internet.</p>
+        {% endif %}
         {{ content }}
       </main>
 
