@@ -1,8 +1,8 @@
 ---
 layout: pov_topic
-title: Product
-slug: product
-order: 2
+title: "Product"
+slug: "product"
+order: 3
 pov: true
-description: "Considered stances on AI-native product strategy, pricing, onboarding, and workflow design."
+description: "Considered views on privacy-first software, open-source alternatives, and AI-native product workflows."
 ---
