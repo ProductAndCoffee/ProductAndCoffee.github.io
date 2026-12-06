@@ -4,6 +4,18 @@ description: >-
   Portfolio of Venkat Iyappan: selected product and AI systems work across strategy, execution, infrastructure, and workflow design.
 baseurl: ""
 url: "https://productandcoffee.github.io"
+
+collections:
+  pov_topics:
+    output: true
+    permalink: /pov/topics/:name/
+  pov_living:
+    output: true
+    permalink: /pov/topics/:path/
+  pov_spiky:
+    output: true
+    permalink: /pov/spiky/:name/
+
 exclude:
   - Gemfile
   - Gemfile.lock

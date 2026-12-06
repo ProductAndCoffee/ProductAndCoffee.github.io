@@ -1,0 +1,25 @@
+{% if include.evidence and include.evidence.size > 0 %}
+<section class="pov-block" aria-labelledby="cited-evidence-heading">
+  <h2 id="cited-evidence-heading" class="pov-block-heading">Cited Evidence ({{ include.evidence | size }} {% if include.evidence.size == 1 %}Source{% else %}Sources{% endif %})</h2>
+  <ul class="pov-evidence-list">
+    {% for item in include.evidence %}
+    <li class="pov-evidence-item">
+      <div class="pov-evidence-top">
+        {% if item.topic %}
+          <span class="pov-pill">{{ item.topic }}</span>
+        {% elsif item.role %}
+          <span class="pov-pill">{{ item.role }}</span>
+        {% endif %}
+        <a class="pov-evidence-title" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }} &#8599;</a>
+        <span class="pov-evidence-meta">
+          {% if item.domain %}{{ item.domain }} &middot; {% endif %}Captured {{ item.captured_at | date: "%Y-%m-%d" }}
+        </span>
+      </div>
+      {% if item.why_it_matters %}
+      <p class="pov-evidence-why"><strong>Why it matters:</strong> {{ item.why_it_matters }}</p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

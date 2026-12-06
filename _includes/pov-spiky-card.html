@@ -1,0 +1,27 @@
+<article class="pov-spiky-card">
+  {% if include.item.topics %}
+  <div class="pov-topic-bridge" aria-label="Contributing topics">
+    {% for topic in include.item.topics %}
+      <span class="pov-pill">{{ topic }}</span>
+      {% unless forloop.last %}<span class="pov-bridge-sep" aria-hidden="true">&times;</span>{% endunless %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <h3 class="pov-spiky-claim">
+    <a href="{{ include.item.url | relative_url }}">{{ include.item.claim }}</a>
+  </h3>
+
+  {% if include.item.implication %}
+  <p class="pov-spiky-implication">{{ include.item.implication }}</p>
+  {% endif %}
+
+  <div class="pov-spiky-card-footer">
+    <span class="pov-spiky-meta">
+      {{ include.item.updated_at | date: "%b %-d, %Y" }}
+      {% if include.item.topics %}&middot; {{ include.item.topics | size }} topics{% endif %}
+      {% if include.item.revisions %}&middot; v{{ include.item.revisions | size }}{% endif %}
+    </span>
+    <a class="pov-read-link" href="{{ include.item.url | relative_url }}">Read argument &rarr;</a>
+  </div>
+</article>

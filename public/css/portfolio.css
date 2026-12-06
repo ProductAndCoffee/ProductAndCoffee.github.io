@@ -70,8 +70,15 @@ body.portfolio-page {
 }
 
 .portfolio-nav a.active,
+.portfolio-nav a[aria-current="page"],
 .portfolio-nav a:hover {
   color: var(--color-text-primary);
+}
+
+.portfolio-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .portfolio-hero {

@@ -1,0 +1,24 @@
+<article class="pov-living-row">
+  <div class="pov-living-row-main">
+    <div class="pov-living-kicker">{{ include.item.question }}</div>
+    <h4 class="pov-living-thesis">
+      <a href="{{ include.item.url | relative_url }}">{{ include.item.position }}</a>
+    </h4>
+    {% if include.item.implication %}
+    <p class="pov-living-implication">{{ include.item.implication }}</p>
+    {% endif %}
+  </div>
+  <div class="pov-living-row-meta">
+    {% if include.item.has_recent_change %}
+      <span class="pov-status-dot" aria-hidden="true"></span>Updated {{ include.item.updated_at | date: "%b %-d" }}
+    {% else %}
+      {{ include.item.updated_at | date: "%b %-d" }}
+    {% endif %}
+    {% if include.item.evidence %}
+      &middot; {{ include.item.evidence | size }} sources
+    {% endif %}
+    {% if include.item.revisions %}
+      &middot; v{{ include.item.revisions | size }}
+    {% endif %}
+  </div>
+</article>

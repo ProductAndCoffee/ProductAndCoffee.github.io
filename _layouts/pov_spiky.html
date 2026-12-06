@@ -1,0 +1,84 @@
+---
+layout: default
+---
+
+<article class="pov-article">
+  <nav class="pov-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ site.baseurl }}/">Home</a> / <a href="{{ site.baseurl }}/pov/">POV</a> / Spiky
+  </nav>
+
+  {% if page.topics %}
+  <div class="pov-topic-bridge" aria-label="Contributing topics">
+    {% for topic in page.topics %}
+      <span class="pov-pill">{{ topic }}</span>
+      {% unless forloop.last %}<span class="pov-bridge-sep" aria-hidden="true">&times;</span>{% endunless %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <h1 class="pov-detail-title">{{ page.claim }}</h1>
+
+  <div class="pov-meta-bar">
+    <span>
+      <span class="pov-status-dot {% if page.status == 'withdrawn' %}is-withdrawn{% endif %}" aria-hidden="true"></span>
+      Spiky POV
+    </span>
+    {% if page.topics %}<span>&middot; {{ page.topics | size }} topics</span>{% endif %}
+    {% if page.updated_at %}<span>&middot; Updated {{ page.updated_at | date: "%b %-d, %Y" }}</span>{% endif %}
+    {% if page.revisions %}<span>&middot; v{{ page.revisions | size }}</span>{% endif %}
+  </div>
+
+  {% if page.status == "withdrawn" and page.withdrawal_reason %}
+  <div class="pov-withdrawal-banner" role="note">
+    <strong>Take Withdrawn:</strong> {{ page.withdrawal_reason }}
+  </div>
+  {% endif %}
+
+  {% if page.implication %}
+  <aside class="pov-callout" aria-label="Testable hypothesis and implication">
+    <div class="pov-callout-label">Testable Hypothesis &amp; Implication</div>
+    <p class="pov-callout-body">{{ page.implication }}</p>
+  </aside>
+  {% endif %}
+
+  <section class="pov-block" aria-labelledby="spiky-argument-heading">
+    <h2 id="spiky-argument-heading" class="pov-block-heading">The Argument</h2>
+    <div class="pov-prose">
+      {{ content }}
+    </div>
+  </section>
+
+  {% if page.topic_contributions and page.topic_contributions.size > 0 %}
+  <section class="pov-block" aria-labelledby="connections-heading">
+    <h2 id="connections-heading" class="pov-block-heading">How the Ideas Connect</h2>
+    <div class="pov-contributions-grid">
+      {% for item in page.topic_contributions %}
+      <div class="pov-contribution-card">
+        <div class="pov-contribution-topic">{{ item.topic }}</div>
+        <p class="pov-contribution-text">{{ item.contribution }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% if page.why_they_connect %}
+    <div class="pov-bridge-box">
+      <div class="pov-callout-label">The Connection</div>
+      <p>{{ page.why_they_connect }}</p>
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if page.where_it_breaks and page.where_it_breaks.size > 0 %}
+  <section class="pov-block" aria-labelledby="breaks-heading">
+    <h2 id="breaks-heading" class="pov-block-heading">Where the Analogy Breaks</h2>
+    <ul class="pov-clean-list">
+      {% for limit in page.where_it_breaks %}
+      <li>{{ limit }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% include pov-evidence-list.html evidence=page.evidence %}
+  {% include pov-revision-history.html revisions=page.revisions updated_at=page.updated_at %}
+</article>

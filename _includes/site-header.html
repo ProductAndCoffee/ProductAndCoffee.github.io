@@ -2,8 +2,9 @@
   <a href="{{ site.baseurl }}/" class="portfolio-header-logo">
     <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Product &amp; Coffee Logo" class="header-logo-img" />
   </a>
-  <nav class="portfolio-nav">
-    <a href="{{ site.baseurl }}/" {% if page.portfolio %}class="active"{% endif %}>Work</a>
+  <nav class="portfolio-nav" aria-label="Primary">
+    <a href="{{ site.baseurl }}/" {% if page.portfolio %}class="active" aria-current="page"{% endif %}>Work</a>
     <a href="{{ site.baseurl }}/blog/">Writing</a>
+    <a href="{{ site.baseurl }}/pov/" {% if page.pov %}class="active" aria-current="page"{% endif %}>POV</a>
   </nav>
 </header>
