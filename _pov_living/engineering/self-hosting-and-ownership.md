@@ -1,30 +1,37 @@
 ---
 layout: pov_living
 pov: true
-title: "Self-host when control or independence delivers recurring value that clearly exceeds maintenance, complexity, and reliability costs."
+title: "Self-host when recurring control or independence is worth the upkeep and the service’s failure risks are acceptable."
 id: "engineering/self-hosting-and-ownership"
 topic: "engineering"
 topic_label: "Engineering"
 question: "When is self-hosting and open-source infrastructure worth the operational cost?"
 status: "active"
 confidence: "medium"
-position: "Self-host when control or independence delivers recurring value that clearly exceeds maintenance, complexity, and reliability costs."
-implication: "Prefer simple, established services for workloads where control matters and outages are tolerable or recoverable. Keep essential, failure-sensitive services hosted when upkeep or downtime would outweigh the benefits."
-updated_at: "2026-12-06"
-evidence_refreshed_at: "2026-12-06"
+position: "Self-host when recurring control or independence is worth the upkeep and the service’s failure risks are acceptable."
+implication: "Choose simple, established self-hosted tools where control has practical value and failures are tolerable or recoverable. Keep failure-sensitive services hosted when maintenance or downtime would outweigh that value."
+updated_at: "2026-12-10"
+evidence_refreshed_at: "2026-12-10"
 has_recent_change: true
 counterarguments:
-  - "Self-hosting can reduce dependence on a provider and improve control, but its maintenance burden and reliability risks may outweigh those benefits, especially for essential services."
+  - "Even a service with meaningful control benefits can become a liability if maintenance is burdensome or an outage blocks essential communication."
 conditions_that_change_answer:
-  - label: "Control value"
-    detail: "Stronger privacy, independence, or workflow-control needs make self-hosting more worthwhile."
-  - label: "Failure consequences"
-    detail: "If an outage would disrupt essential communication or another critical function, favor a more reliable hosted option."
-  - label: "Operational complexity"
-    detail: "A simple, established service strengthens the case; a stack requiring continual upkeep weakens it."
+  - label: "Failure criticality"
+    detail: "If outages could interrupt essential communication or another failure-sensitive function, favor a hosted service; tolerable or recoverable outages make self-hosting more viable."
+  - label: "Maintenance complexity"
+    detail: "Simple services with limited troubleshooting strengthen the case; stacks requiring extensive setup or ongoing upkeep weaken it."
+  - label: "Value of independence"
+    detail: "Recurring benefits from control or reduced reliance on a provider can justify added work; if those benefits are marginal, prefer the more convenient option."
 open_questions:
-  - "How much maintenance and downtime can the user realistically tolerate for the control or independence gained?"
+  - "How much ongoing maintenance would users accept to reduce dependence on a provider for a service they rely on?"
 evidence:
+  - id: "clm-833cdeb90e"
+    role: "support"
+    title: "A Practical Guide to Self-Hosting Services at Home"
+    url: "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/"
+    domain: "viceconsole.fyi"
+    captured_at: "2026-10-16"
+    why_it_matters: "It directly supports treating self-hosting as selective when complexity, reliability risk, or upkeep exceeds practical value."
   - id: "clm-3cf1f7a8c6"
     role: "support"
     title: "Home Servers, Self-Hosting, and Private Networks"
@@ -32,20 +39,17 @@ evidence:
     domain: "news.ycombinator.com"
     captured_at: "2026-10-09"
     why_it_matters: "It captures the central trade-off between control and independence on one side and ongoing maintenance on the other."
-  - id: "clm-833cdeb90e"
-    role: "support"
-    title: "A Practical Guide to Self-Hosting Services at Home"
-    url: "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/"
-    domain: "viceconsole.fyi"
-    captured_at: "2026-10-16"
-    why_it_matters: "It directly supports treating self-hosting as selective and weighing practical value against complexity, reliability, and upkeep."
 revisions:
+  - version: 2
+    date: "2026-12-10"
+    change_type: "strengthened"
+    summary: "The evidence reinforces the selective self-hosting rule and sharpens it around failure criticality and maintenance simplicity."
   - version: 1
     date: "2026-12-06"
     change_type: "initial"
     summary: "Initial position: the evidence supports a selective, value-over-cost rule rather than a blanket preference for self-hosting."
 ---
 
-Self-hosting is a selective trade, not an all-or-nothing commitment: it can offer control and independence, but brings ongoing setup and maintenance work. The case is strongest when an existing tool fits your workflow and the added control is valuable enough to justify that burden; simplicity matters because complex stacks can turn ownership into continual troubleshooting.
+Self-hosting is a selective choice, not an all-or-nothing commitment: control and independence can be worthwhile, but they bring ongoing maintenance. The case is strongest when those benefits recur and the service can be run without disproportionate complexity; preferring simple projects over stacks that demand frequent troubleshooting helps keep the operational cost bounded.
 
-The limiting case is a service whose failure blocks something essential. Email, for example, is described as a poor fit because the effort is high and failures can interrupt essential communication. So the decision should turn on the service’s practical value, operational complexity, and consequences of downtime—not on openness or self-sufficiency as goals by themselves.
+Reliability and consequences of failure should set the limit. Email is a poor candidate when setup and upkeep are high and failures could block essential communication, while a self-hosted control plane may be worthwhile if reducing reliance on another provider matters enough to justify its additional work.
