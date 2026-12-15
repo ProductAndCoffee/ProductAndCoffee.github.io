@@ -1,31 +1,29 @@
 ---
 layout: pov_living
 pov: true
-title: "Begin long-lead cryptographic migration early, validate it in production, and retain accountable human review across the security system."
+title: "Start long-lead cryptographic migrations early, test them in production, and preserve accountable human review across interconnected security systems."
 id: "engineering/security-and-cryptography"
 topic: "engineering"
 topic_label: "Engineering"
 question: "How should engineering teams prepare for accelerating cybersecurity and post-quantum threats?"
 status: "active"
 confidence: "medium-high"
-position: "Begin long-lead cryptographic migration early, validate it in production, and retain accountable human review across the security system."
-implication: "Inventory cryptography-dependent systems by replacement lead time, then test compatibility and migration mechanisms in production. Require people to understand and verify security-critical changes, including AI-generated code, and assess how weaknesses can combine across systems."
-updated_at: "2026-12-13"
-evidence_refreshed_at: "2026-12-13"
+position: "Start long-lead cryptographic migrations early, test them in production, and preserve accountable human review across interconnected security systems."
+implication: "Inventory cryptography-dependent systems by replacement lead time, then prioritize migration mechanisms and production compatibility tests for the hardest-to-replace systems. Require engineers to understand and verify security-critical changes, including AI-generated code, and review how weaknesses can combine across systems."
+updated_at: "2026-12-15"
+evidence_refreshed_at: "2026-12-15"
 has_recent_change: true
 counterarguments:
-  - "A significant threat is not necessarily immediate or widespread, so teams should avoid treating future cryptographic risk as an emergency detached from actual timelines."
+  - "A significant threat is not necessarily immediate or widespread, so urgency alone does not establish that every system should migrate at once; prioritization should reflect replacement timelines and system exposure."
 conditions_that_change_answer:
   - label: "Replacement lead time"
-    detail: "The longer a system takes to replace, the earlier migration should begin; short replacement timelines weaken the case for prioritizing it ahead of longer-lead systems."
-  - label: "Threat timing"
-    detail: "Evidence that a threat is practical or widespread would strengthen the case for faster migration, while a distant or limited threat supports planned rather than emergency action."
-  - label: "Production readiness"
-    detail: "Poor compatibility or untested migration mechanisms increase the need for staged production exercises before relying on the migration."
-  - label: "Security review quality"
-    detail: "If AI-generated changes are independently verified and understood, the specific concern about unreviewed code is reduced; absent that accountability, risk increases."
+    detail: "The longer a system takes to replace or upgrade, the earlier migration should begin; shorter timelines allow more targeted sequencing."
+  - label: "Production compatibility"
+    detail: "If testing reveals incompatibilities or migration mechanisms fail in production, teams should prioritize resolving those blockers before broad rollout."
+  - label: "Connected-system dependencies"
+    detail: "Where weaknesses can chain across infrastructure, credentials, identity, or MFA, teams should assess the system as a whole rather than rank components in isolation."
 open_questions:
-  - "Which cryptography-dependent systems in a given organization have replacement timelines long enough to require migration work to begin now?"
+  - "Which cryptography-dependent systems in a typical engineering organization have replacement timelines long enough that migration must begin now?"
 evidence:
   - id: "clm-339913e7de"
     role: "support"
@@ -33,29 +31,33 @@ evidence:
     url: "https://news.ycombinator.com/item?id=50730738"
     domain: "news.ycombinator.com"
     captured_at: "2026-12-03"
-    why_it_matters: "The possibility of 10–20-year replacement timelines supports beginning migration well before a threat becomes practical."
-  - id: "clm-8f4c4870e2"
+    why_it_matters: "The cited 10–20-year replacement timelines make early migration a practical necessity for some systems."
+  - id: "clm-cb240033ff"
     role: "support"
     title: "Why Post-Quantum Cryptography Migration Should Accelerate"
     url: "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/"
     domain: "unmitigatedrisk.com"
     captured_at: "2026-12-03"
-    why_it_matters: "It supports measuring compatibility and exercising migration mechanisms in production."
+    why_it_matters: "The DNSSEC example shows that deadlines and lead time alone may not ensure migration is completed."
   - id: "clm-9b5ab57621"
     role: "support"
     title: "How Connected-Car Security Flaws Enabled Remote Vehicle Control"
     url: "https://shubs.io/unlocking-any-car-from-x-brand-in-most-of-the-world/"
     domain: "shubs.io"
     captured_at: "2026-11-09"
-    why_it_matters: "It demonstrates how separate weaknesses can combine into a greater security impact."
+    why_it_matters: "It demonstrates that individually overlooked weaknesses can combine into a more serious system-level failure."
   - id: "clm-20efc20b81"
     role: "support"
     title: "AI Amplifies Engineering Culture; It Does Not Replace Accountability"
     url: "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools"
     domain: "iankduncan.com"
     captured_at: "2026-11-26"
-    why_it_matters: "It grounds the need to verify and understand AI-generated code in engineering practice and accountability."
+    why_it_matters: "It grounds the need for human verification and understanding of AI-generated security-critical code."
 revisions:
+  - version: 5
+    date: "2026-12-15"
+    change_type: "strengthened"
+    summary: "New evidence reinforces early, production-tested migration and adds clearer support for treating chained weaknesses and AI-assisted changes as accountability concerns."
   - version: 4
     date: "2026-12-13"
     change_type: "strengthened"
@@ -74,6 +76,6 @@ revisions:
     summary: "Initial position: the claims support early, testable migration and accountable security practice, while distinguishing long-term preparation from an immediate threat."
 ---
 
-Post-quantum threats need not be immediate to warrant action: some systems may take 10–20 years to replace, and a clear deadline with substantial lead time has not always ensured migration is completed. Teams should therefore start with long-lead systems, measure compatibility, and exercise migration mechanisms in production rather than treating plans or deadlines as proof of readiness.
+Post-quantum threats need not be immediate to justify action: some systems can take 10–20 years to replace, and the DNSSEC example shows that even a clear deadline and substantial lead time may not be enough to complete migration. Teams should begin with long-lead systems, measure compatibility, and exercise migration mechanisms in production rather than treating plans or deadlines as proof of readiness.
 
-Preparation must also address how security failures compound. Individually overlooked weaknesses can combine into a more consequential attack path, while AI-generated code increases risk when merged without verification or understanding. The practical response is system-wide security review with accountable human judgment—not assuming either that every threat is imminent or that automation can take responsibility.
+Preparation must also address how security failures compound. Connected-system weaknesses can combine into much greater impact, while AI-generated code is dangerous when merged without understanding or verification. AI may also help uncover unforeseen cryptographic weaknesses, according to one author’s assessment, which strengthens the case for resilience and accountable engineering rather than assuming current controls will remain sufficient.

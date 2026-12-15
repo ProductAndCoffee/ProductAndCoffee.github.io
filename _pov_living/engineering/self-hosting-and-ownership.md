@@ -1,54 +1,58 @@
 ---
 layout: pov_living
 pov: true
-title: "Self-host when control or independence has practical value and the service’s upkeep, failure risk, and recovery needs remain proportionate."
+title: "Self-host when control or independence has practical value and upkeep, failure risk, and recovery remain proportionate."
 id: "engineering/self-hosting-and-ownership"
 topic: "engineering"
 topic_label: "Engineering"
 question: "When is self-hosting and open-source infrastructure worth the operational cost?"
-status: "active"
-confidence: "medium"
-position: "Self-host when control or independence has practical value and the service’s upkeep, failure risk, and recovery needs remain proportionate."
-implication: "Prefer simple, established self-hosted tools where losing service temporarily is tolerable, and keep a separate recovery path. Keep essential, failure-sensitive services hosted when their operational burden or downtime outweighs the value of control."
-updated_at: "2026-12-13"
-evidence_refreshed_at: "2026-12-13"
+status: "tentative"
+confidence: "low"
+position: "Self-host when control or independence has practical value and upkeep, failure risk, and recovery remain proportionate."
+implication: "Choose simple, established services when their maintenance is manageable and interruption is tolerable; keep independent backups. Avoid self-hosting essential services when their failure would be costly and their upkeep is high."
+updated_at: "2026-12-15"
+evidence_refreshed_at: "2026-12-15"
 has_recent_change: true
 counterarguments:
-  - "Self-hosting can provide meaningful control and independence, and AI may make some complex personal infrastructure feasible; avoiding it solely because it requires maintenance could forgo those benefits."
+  - "Hosted services may be preferable even when control matters: self-hosting adds maintenance work, and failures in essential services such as email can disrupt critical communication."
 conditions_that_change_answer:
-  - label: "Failure consequences"
-    detail: "If an outage could block essential communication or otherwise cause serious disruption, favor a hosted service."
+  - label: "Value of control"
+    detail: "Greater practical value from independence or control makes self-hosting more worthwhile; a preference alone may not justify substantial upkeep."
+  - label: "Service criticality"
+    detail: "If an outage would block essential communication or other important work, the case shifts toward a hosted option unless reliability and recovery are well addressed."
   - label: "Operational complexity"
-    detail: "If upkeep requires extensive troubleshooting or a complex stack, the control benefit is less likely to justify self-hosting."
-  - label: "Value of independence"
-    detail: "If reducing reliance on another provider has substantial practical value, accepting more setup and maintenance may be justified."
-  - label: "Recovery readiness"
-    detail: "If there is no separate recovery path, self-hosting becomes less attractive; redundancy alone is not a backup."
+    detail: "Simple projects with little troubleshooting favor self-hosting; stacks that demand ongoing maintenance weaken the case."
+  - label: "Recovery provisions"
+    detail: "Reliable independent backups make self-hosting more defensible; RAID alone does not provide a backup."
 open_questions:
-  - "For which services does the value of independent control outweigh the expected maintenance and consequences of an outage?"
+  - "For a specific service, how much measurable control or independence does self-hosting provide relative to its actual maintenance, outage, and recovery burden?"
 evidence:
-  - id: "clm-833cdeb90e"
-    role: "support"
-    title: "A Practical Guide to Self-Hosting Services at Home"
-    url: "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/"
-    domain: "viceconsole.fyi"
-    captured_at: "2026-10-16"
-    why_it_matters: "It directly supports treating self-hosting as a selective choice based on complexity, reliability, upkeep, and practical value."
   - id: "clm-3cf1f7a8c6"
     role: "support"
     title: "Home Servers, Self-Hosting, and Private Networks"
     url: "https://news.ycombinator.com/item?id=49985548"
     domain: "news.ycombinator.com"
     captured_at: "2026-10-09"
-    why_it_matters: "It captures the central trade-off between control and independence on one side and ongoing maintenance on the other."
-  - id: "clm-8bb9133fed"
-    role: "counter"
+    why_it_matters: "It identifies control and independence as benefits while acknowledging ongoing maintenance."
+  - id: "clm-a585fdb37c"
+    role: "support"
     title: "Building a Self-Hosted Remote Agentic Development System"
     url: "https://kudmitry.com/articles/self-hosted-software-development-factory/"
     domain: "kudmitry.com"
     captured_at: "2026-11-30"
-    why_it_matters: "It shows that AI can make a complex personal infrastructure project achievable, qualifying a blanket rejection of complex self-hosting."
+    why_it_matters: "It illustrates a preference for existing self-hosted services over subscriptions or tools built around another party’s workflow."
+  - id: "clm-833cdeb90e"
+    role: "support"
+    title: "A Practical Guide to Self-Hosting Services at Home"
+    url: "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/"
+    domain: "viceconsole.fyi"
+    captured_at: "2026-10-16"
+    why_it_matters: "It directly supports treating self-hosting as selective when complexity, reliability risks, or upkeep exceed practical value."
 revisions:
+  - version: 5
+    date: "2026-12-15"
+    change_type: "strengthened"
+    summary: "The evidence reinforces the selective self-hosting rule, particularly the contrast between practical control and high-upkeep, failure-sensitive services."
   - version: 4
     date: "2026-12-13"
     change_type: "strengthened"
@@ -67,6 +71,6 @@ revisions:
     summary: "Initial position: the evidence supports a selective, value-over-cost rule rather than a blanket preference for self-hosting."
 ---
 
-The evidence favors selective self-hosting, not a blanket commitment to open-source or independence. Control and reduced reliance on outside services can matter, but they come with ongoing maintenance; complexity, reliability risk, and upkeep can make a service a poor fit. Simpler projects are preferred over stacks that demand continual troubleshooting.
+The case for self-hosting is practical control and independence, not ownership for its own sake. Contributors value those benefits, and some prefer existing self-hosted services to subscriptions or tools shaped by someone else’s workflow. But the evidence also treats self-hosting as selective: complexity and ongoing maintenance can outweigh the value gained.
 
-The deciding factor is whether the control gained is worth the operational responsibility for that particular service. Email is a clear limiting case because effort is high and failure can interrupt essential communication. Conversely, self-hosting can suit projects where control is valuable and the operator can manage the work; AI has also made one complex personal infrastructure project achievable, though that does not remove the burden or make every service a good candidate.
+Reliability and recovery needs set important limits. Email is singled out as a poor fit because the effort is high and failures could block essential communication; even simpler projects can become burdensome when they require frequent troubleshooting. The evidence is qualitative, so it supports a cautious decision rule rather than a universal ranking of hosted and self-hosted services.
