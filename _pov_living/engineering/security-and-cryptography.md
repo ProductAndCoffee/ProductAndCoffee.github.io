@@ -1,31 +1,29 @@
 ---
 layout: pov_living
 pov: true
-title: "Prepare early for long-lead cryptographic change, and treat security as an accountable, system-wide engineering discipline."
+title: "Start cryptographic migration early and make security an accountable, system-wide engineering practice."
 id: "engineering/security-and-cryptography"
 topic: "engineering"
 topic_label: "Engineering"
 question: "How should engineering teams prepare for accelerating cybersecurity and post-quantum threats?"
 status: "active"
 confidence: "medium-high"
-position: "Prepare early for long-lead cryptographic change, and treat security as an accountable, system-wide engineering discipline."
-implication: "Inventory systems by replacement lead time and cryptographic exposure, then prioritize migration mechanisms and production compatibility tests for the hardest-to-change systems. Require engineers to verify security-critical changes and assess how weaknesses across connected systems can combine."
-updated_at: "2026-12-23"
-evidence_refreshed_at: "2026-12-23"
+position: "Start cryptographic migration early and make security an accountable, system-wide engineering practice."
+implication: "Inventory cryptographic exposure and replacement lead times, then prioritize migration mechanisms and production compatibility tests for systems hardest to change. Require verification of security-critical changes and review how weaknesses across connected systems can combine."
+updated_at: "2026-12-25"
+evidence_refreshed_at: "2026-12-25"
 has_recent_change: true
 counterarguments:
-  - "A significant threat may still be neither immediate nor widespread, so urgency should guide early planning rather than be treated as proof that every system needs the same immediate migration."
+  - "A significant threat is not necessarily immediate or widespread, and the possibility that AI may uncover unanticipated cryptographic weaknesses is an author’s concern rather than established evidence of a present break."
 conditions_that_change_answer:
   - label: "Replacement lead time"
-    detail: "The longer a system takes to replace, the earlier migration planning should begin."
-  - label: "Compatibility"
-    detail: "If migration mechanisms fail production compatibility tests, teams should resolve those constraints before relying on the migration plan."
-  - label: "Threat timing"
-    detail: "Evidence that a cryptographic threat is practical sooner would increase urgency; a less immediate threat supports staged preparation, not inaction."
-  - label: "Connected-system exposure"
-    detail: "More pathways for weaknesses to combine strengthen the case for assessing security across system boundaries."
+    detail: "Long procurement or deployment timelines strengthen the case for starting migration early; shorter timelines reduce the need to begin as far in advance."
+  - label: "Threat immediacy"
+    detail: "Evidence that a cryptographic threat is practical or widespread would make migration more urgent; a distant, limited threat supports planned prioritization rather than panic."
+  - label: "Production compatibility"
+    detail: "If migration mechanisms fail compatibility tests, teams should prioritize resolving those failures before relying on the migration in production."
 open_questions:
-  - "Which systems combine the longest replacement timelines with the greatest cryptographic exposure?"
+  - "Which systems in the organization combine cryptographic exposure with replacement timelines long enough to require migration work now?"
 evidence:
   - id: "clm-339913e7de"
     role: "support"
@@ -33,29 +31,33 @@ evidence:
     url: "https://news.ycombinator.com/item?id=50730738"
     domain: "news.ycombinator.com"
     captured_at: "2026-12-03"
-    why_it_matters: "The possibility of 10–20-year replacement timelines supports beginning migration planning well before a threat becomes practical."
-  - id: "clm-cb240033ff"
+    why_it_matters: "The cited 10–20-year replacement timelines show why preparation may need to precede practical threats by years."
+  - id: "clm-8f4c4870e2"
     role: "support"
     title: "Why Post-Quantum Cryptography Migration Should Accelerate"
     url: "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/"
     domain: "unmitigatedrisk.com"
     captured_at: "2026-12-03"
-    why_it_matters: "The DNSSEC example warns that deadlines and ample lead time do not guarantee completed migration."
+    why_it_matters: "It supports building migration mechanisms and testing compatibility in production."
   - id: "clm-9b5ab57621"
     role: "support"
     title: "How Connected-Car Security Flaws Enabled Remote Vehicle Control"
     url: "https://shubs.io/unlocking-any-car-from-x-brand-in-most-of-the-world/"
     domain: "shubs.io"
     captured_at: "2026-11-09"
-    why_it_matters: "It shows why teams should assess how weaknesses across connected systems can combine."
+    why_it_matters: "It demonstrates how individually overlooked weaknesses can compound across connected systems."
   - id: "clm-20efc20b81"
     role: "support"
     title: "AI Amplifies Engineering Culture; It Does Not Replace Accountability"
     url: "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools"
     domain: "iankduncan.com"
     captured_at: "2026-11-26"
-    why_it_matters: "It supports requiring human verification and understanding of AI-generated security-critical code."
+    why_it_matters: "It ties AI-related risk to verification and engineering accountability rather than treating it as inevitable."
 revisions:
+  - version: 9
+    date: "2026-12-25"
+    change_type: "strengthened"
+    summary: "The prior position is strengthened by evidence that long lead times and deadlines alone may not deliver migration, while connected flaws and unverified AI-generated code reinforce system-wide accountability."
   - version: 8
     date: "2026-12-23"
     change_type: "strengthened"
@@ -90,6 +92,6 @@ revisions:
     summary: "Initial position: the claims support early, testable migration and accountable security practice, while distinguishing long-term preparation from an immediate threat."
 ---
 
-Cryptographic threats need not be immediate to justify action: some systems may take 10–20 years to replace, and the DNSSEC example shows that even a clear deadline and long lead time may not ensure migration is completed. Teams should begin with long-lead systems, build migration mechanisms, and test compatibility in production rather than assume a plan or deadline is enough.
+Post-quantum risk need not be immediate to justify action: some systems may take 10–20 years to replace, and even clear deadlines with extensive lead time may not ensure migration is completed. Teams should therefore identify long-lead systems early, build migration mechanisms, and test compatibility in production rather than wait for a threat to become practical.
 
-Preparation must also account for how ordinary weaknesses can compound across connected systems. AI may help surface unforeseen cryptographic weaknesses, while AI-generated code can introduce risk if merged without verification; neither possibility removes engineers’ responsibility to understand and assess security-critical changes.
+Preparation also means treating security as a system property and an accountable engineering responsibility. Connected-car weaknesses show how overlooked flaws can combine into much greater impact, while AI-generated code is dangerous when merged without verification or understanding. Possible AI-assisted discovery of cryptographic weaknesses adds uncertainty, not a reason to abandon disciplined review.
