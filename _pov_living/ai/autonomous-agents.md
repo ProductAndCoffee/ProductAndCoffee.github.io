@@ -1,31 +1,31 @@
 ---
 layout: pov_living
 pov: true
-title: "Grant autonomy to bounded tasks only as reliability is demonstrated; keep humans responsible for framing, architecture, and consequential judgment."
+title: "Let agents run bounded tasks once reliability is demonstrated; humans remain essential for problem framing, architecture, and consequential verification."
 id: "ai/autonomous-agents"
 topic: "ai"
 topic_label: "AI"
 question: "When should AI agents act autonomously, and where does the human bottleneck remain?"
 status: "active"
 confidence: "medium-high"
-position: "Grant autonomy to bounded tasks only as reliability is demonstrated; keep humans responsible for framing, architecture, and consequential judgment."
-implication: "Begin with explicit constraints and human approval, then remove gates task by task when performance evidence supports it. Retain review only where people have the time and expertise to verify the result meaningfully."
-updated_at: "2026-12-25"
-evidence_refreshed_at: "2026-12-25"
+position: "Let agents run bounded tasks once reliability is demonstrated; humans remain essential for problem framing, architecture, and consequential verification."
+implication: "Start with explicit constraints and human approval, then remove gates only for tasks with demonstrated reliability. Keep human review where reviewers have enough time and expertise to check the result meaningfully."
+updated_at: "2026-12-29"
+evidence_refreshed_at: "2026-12-29"
 has_recent_change: true
 counterarguments:
-  - "Even bounded automation can create substantial coordination and micromanagement costs, while routine-looking output may still need expert review to reach production quality."
+  - "Agent orchestration can create its own management burden, while direct human feedback and sound engineering practices may matter more; adding approval gates can also become micromanagement."
 conditions_that_change_answer:
   - label: "Demonstrated reliability"
-    detail: "Strong task-specific evidence supports removing approval gates; uncertain or inconsistent performance calls for continued constraints and escalation."
-  - label: "Consequence of error"
-    detail: "As potential harm rises, retain meaningful human judgment and verification rather than treating a confidence threshold alone as sufficient."
+    detail: "Consistent performance on a bounded task supports removing approval gates; weak or untested performance argues for retaining them."
+  - label: "Consequences of error"
+    detail: "As the impact of a mistaken action rises, the case for human judgment and meaningful review strengthens."
   - label: "Review capacity"
-    detail: "If reviewers lack time or expertise, nominal human oversight does not justify autonomy; redesign the workflow or limit the agent's authority."
-  - label: "Problem clarity"
-    detail: "Clear, routine implementation is a better candidate for autonomy; ambiguous goals and architectural choices require ongoing human feedback and judgment."
+    detail: "If reviewers lack the time or expertise to check the evidence, human approval is not an effective safeguard and the workflow needs stronger constraints or a different review design."
+  - label: "Task ambiguity"
+    detail: "When the main challenge is determining what should be built, keep humans involved in framing and feedback rather than delegating the work as routine execution."
 open_questions:
-  - "What task-specific reliability evidence and error severity thresholds are sufficient to remove human approval without making remaining review ineffective?"
+  - "What task-specific evidence is sufficient to show that an agent is reliable enough for its approval gates to be removed?"
 evidence:
   - id: "clm-99df56e272"
     role: "support"
@@ -33,43 +33,40 @@ evidence:
     url: "https://typesafe.ai/"
     domain: "typesafe.ai"
     captured_at: "2026-09-17"
-    why_it_matters: "It describes threshold-based autonomy with uncertain cases escalated for human review."
+    why_it_matters: "It describes confidence thresholds for autonomous action and escalation of uncertain cases."
   - id: "clm-a059707a38"
     role: "support"
     title: "AI Software Factories: From Agents to Governed Workflows"
     url: "https://upsun.com/blog/ai-software-factory/"
     domain: "upsun.com"
     captured_at: "2026-12-10"
-    why_it_matters: "It directly supports earning autonomy through demonstrated reliability and removing gates only with evidence."
+    why_it_matters: "It directly supports earning autonomy through demonstrated reliability and removing approval gates only with evidence."
   - id: "clm-9703e27837"
     role: "support"
     title: "What One Engineer Learned Building a Product with AI"
     url: "https://drawsolve.com/blog/building-with-ai"
     domain: "drawsolve.com"
     captured_at: "2026-12-05"
-    why_it_matters: "It distinguishes routine implementation leverage from human responsibility for problem definition and architecture."
+    why_it_matters: "It distinguishes routine implementation, where agents help, from problem definition and architecture, which remain human responsibilities."
   - id: "clm-2061fc93c6"
     role: "support"
     title: "Software Factories, AI Agents, and the Human Bottleneck"
     url: "https://news.ycombinator.com/item?id=50736864"
     domain: "news.ycombinator.com"
     captured_at: "2026-12-03"
-    why_it_matters: "It grounds the human bottleneck in discovering what should be built and exercising judgment throughout development."
+    why_it_matters: "It grounds the human bottleneck in discovering what to build and providing judgment throughout development."
   - id: "clm-3d3d487665"
     role: "boundary"
     title: "How AI Errors Can Escalate in Military Targeting"
     url: "https://ai-killchain.airwars.org/"
     domain: "ai-killchain.airwars.org"
     captured_at: "2026-12-03"
-    why_it_matters: "It shows that human oversight is insufficient when operators cannot verify the underlying evidence."
-  - id: "clm-c02f13bd6c"
-    role: "counter"
-    title: "Building a Minimum Viable AI Software Factory"
-    url: "https://gauntletai.com/night-school/how-to-build-a-software-factory"
-    domain: "gauntletai.com"
-    captured_at: "2026-12-10"
-    why_it_matters: "It indicates that automated output may still require engineers to bring it to production quality."
+    why_it_matters: "It shows that nominal human oversight fails when operators lack time or expertise to verify recommendations."
 revisions:
+  - version: 8
+    date: "2026-12-29"
+    change_type: "strengthened"
+    summary: "New evidence reinforces the reliability-first position and sharpens its boundary: oversight only protects when people can verify the result meaningfully."
   - version: 7
     date: "2026-12-25"
     change_type: "strengthened"
@@ -100,6 +97,6 @@ revisions:
     summary: "Initial position: autonomy is appropriate for constrained routine execution, while human judgment and meaningful review remain essential."
 ---
 
-The evidence supports earned, calibrated autonomy: confidence thresholds can route routine, reliable work to agents and uncertain cases to people, while clear constraints help prevent drift. Agents appear most useful for routine implementation; elaborate orchestration can add management burden, and engineering practice and direct feedback still matter.
+Agents offer their clearest leverage on routine implementation, and confidence thresholds can help route sufficiently certain cases to autonomous action while escalating uncertain ones. But producing an output is often not the hardest part: discovering what should be built, setting sound architecture, and preventing drift still call for human judgment and feedback.
 
-The durable human bottleneck is deciding what problem to solve and making architectural or consequential judgments—not merely producing output. Human oversight is not a safeguard by itself: under time pressure or without relevant expertise, review can become nominal. Autonomy should therefore depend on demonstrated reliability and a real capacity to check the cases that remain escalated.
+Human oversight is not automatically a safeguard: under time pressure, or without relevant expertise, review can become nominal and automation bias can take hold. The right boundary is therefore not simply human versus autonomous work, but whether a task is bounded and reliability is demonstrated—and whether a human can meaningfully verify consequential decisions.
