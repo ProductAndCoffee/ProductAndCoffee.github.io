@@ -27,26 +27,27 @@
     technical: FastAPI gateway, FAISS vector cache, SQLite metadata, Next.js dashboard, and Docker Compose.
     ai: Demonstrates AI infrastructure patterns for semantic reuse, routing policy, and cost observability.
 
-- id: signal-press
-  title: Signal Press
+- id: emerging-signals
+  title: Emerging Signals
   status: featured
   rank: 20
   capability: AI Workflow
-  category: AI productivity/browser workflow product
-  one_liner: Firefox extension with article extraction, AI summaries, BYOK provider support, Markdown export, and auto-bookmarking.
+  category: Autonomous knowledge synthesis pipeline
+  one_liner: End-to-end reading-to-point-of-view system turning saved bookmarks into cited, periodically revised positions and cross-domain bets.
   visibility: public
   include_on_portfolio: true
+  demo_url: https://productandcoffee.github.io/signals/
   repository_url: https://github.com/ProductAndCoffee/signal-press
-  role: Product design, browser extension execution
+  role: Product design, systems architecture, LLM pipeline
   timeline: 2026
   tags:
-    - Firefox extension
-    - Local/provider workflow
+    - Automated synthesis
+    - Citation-verified
     - Privacy-first
   evidence:
-    product: Automates the workflow of extracting, summarizing, and saving reading material.
-    technical: Browser extension architecture, content scripts, background workers, integration with LLM APIs.
-    ai: Demonstrates integration of AI summarization directly into the user's reading flow with privacy controls.
+    product: Closes the loop from daily reading to durable, public stances and cross-domain bets that revise as evidence changes.
+    technical: Signal Press captures structured summaries into a private vault (signal-vault), where a GitHub Actions pipeline synthesizes, verifies, and auto-publishes Jekyll pages.
+    ai: Grounds every claim in retrieved bookmark evidence with strict topic isolation, restatement suppression, and paced cross-topic discovery.
 
 - id: pocketrag-2.0
   title: PocketRAG 2.0
