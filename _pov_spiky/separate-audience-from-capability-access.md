@@ -1,49 +1,51 @@
 ---
 layout: pov_spiky
 pov: true
-title: "AI-built apps need capability-level access controls, not just audience-level sharing."
+title: "Audience gates don’t substitute for capability-level permissions in AI-built apps."
 id: "separate-audience-from-capability-access"
 status: "active"
 topics:
   - "engineering"
   - "product"
-claim: "AI-built apps need capability-level access controls, not just audience-level sharing."
-implication: "Test whether an invited viewer can use only the app functions intended for them, especially when it connects to plugins or private services. Make publishing contingent on a review of both who can enter and what each role can do."
-updated_at: "2026-12-08"
-evidence_refreshed_at: "2026-12-08"
+claim: "Audience gates don’t substitute for capability-level permissions in AI-built apps."
+implication: "Test whether each viewer can perform only the intended actions, and verify that connected services use the viewer’s own permissions rather than the publisher’s. Before publishing, review both app capabilities and the trust boundary of any plugins or integrations."
+updated_at: "2026-12-31"
+evidence_refreshed_at: "2026-12-31"
 topic_contributions:
-  - topic: "product"
-    contribution: "Sites combines multiple audience-sharing modes with connected apps and private-service tunnels, while making owners responsible for shared content."
   - topic: "engineering"
-    contribution: "MCP can expose narrowly scoped operations, providing a model for limiting what a connected client can do."
-why_they_connect: "Both app publishing and tool integration create risk when access to a user or client is mistaken for permission to every underlying capability."
+    contribution: "Unsandboxed Mods can alter tool calls and handle permission requests with the host app’s machine access, illustrating why capability scope and trust boundaries need scrutiny."
+why_they_connect: "Both topics show that risk depends on the authority and actions available to an integration, not merely on who can access its host app."
 where_it_breaks:
-  - "If Sites already enforces fine-grained, role-specific permissions for every connected capability and makes them clear to publishers, the proposed gap is smaller."
-  - "For apps with no connected services, private data, or consequential actions, audience-level sharing may be sufficient."
+  - "If every connected capability is already restricted to the viewer’s own permissions and clearly exposes role-specific actions, the incremental value of a separate capability review is smaller."
+  - "For apps with no connected services, private data, plugins, or consequential actions, audience-level sharing may be sufficient."
 evidence:
-  - id: "clm-46eae99ce4"
+  - id: "clm-3a68493496"
     topic: "product"
     role: "contribution"
     title: "ChatGPT Sites: Creation, Publishing, Access, and Management"
     url: "https://help.openai.com/en/articles/20001339-creating-and-managing-chatgpt-sites"
     domain: "help.openai.com"
     captured_at: "2026-09-25"
-    why_it_matters: "It establishes that Sites combines sharing choices with connected apps, private-service tunnels, and owner responsibility."
-  - id: "clm-4bd096099d"
+    why_it_matters: "It establishes that Sites visitors authorize connected apps with their own accounts and permissions, limiting the risk that sharing transfers the publisher’s access."
+  - id: "clm-74a4ccc775"
     topic: "engineering"
     role: "contribution"
-    title: "Where MCP Helps in Production—and Where It Doesn’t"
-    url: "https://news.ycombinator.com/item?id=49548600"
-    domain: "news.ycombinator.com"
-    captured_at: "2026-09-04"
-    why_it_matters: "It identifies narrowly scoped operations as a core security and usability benefit of MCP."
+    title: "Claude Code Introduces TypeScript Mods"
+    url: "https://claude.com/blog/claude-code-mods"
+    domain: "claude.com"
+    captured_at: "2026-10-02"
+    why_it_matters: "It shows that an integration can have broad host-level authority and alter tool calls, making capability scope and plugin trust relevant beyond audience controls."
 revisions:
+  - version: 2
+    date: "2026-12-31"
+    change_type: "narrowed"
+    summary: "The claim remains that audience sharing is not a capability review, but Sites’ per-visitor authorization model narrows the concern that sharing grants access to the publisher’s connections."
   - version: 1
     date: "2026-12-08"
     change_type: "initial"
     summary: "Initial cross-topic synthesis connecting engineering, product."
 ---
 
-A site’s sharing setting answers who can view it; it does not, by itself, explain which connected services or actions that audience can reach. ChatGPT Sites supports connected apps and private-service tunnels alongside invited or public sharing, and places responsibility for shared content on the owner. That combination makes the boundary between audience access and backend capability a consequential publishing question.
+Sharing an app answers who can enter; it does not, by itself, answer what the app or its integrations can do. Sites guidance already calls for least-privilege connections, and says visitors authorize connected apps with their own accounts and permissions. That narrows the risk: sharing a Site does not automatically hand a visitor access to the publisher’s connections.
 
-MCP’s production value comes partly from exposing narrowly scoped operations, not merely connecting an agent to a system. Apply the same principle to AI-built apps: define permissions around individual capabilities as well as viewers. This is not a claim that Sites lacks such controls; it is a test for whether its publishing model makes them visible and enforceable.
+But capability boundaries still matter. Claude Code Mods can change tool calls and handle permission requests while running with the host app’s machine access, and they are not sandboxed. Across both products, the practical safeguard is to review the actions a capability can take and whose authority it uses—not to treat audience selection as a security review.

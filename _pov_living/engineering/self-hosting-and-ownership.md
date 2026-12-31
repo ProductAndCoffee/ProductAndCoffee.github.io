@@ -1,29 +1,31 @@
 ---
 layout: pov_living
 pov: true
-title: "Self-host when durable control or workflow gains outweigh ongoing upkeep and recovery risks; keep failure-sensitive services managed."
+title: "Self-host when durable control or workflow gains justify upkeep and recovery; avoid it for failure-sensitive services without a dependable fallback."
 id: "engineering/self-hosting-and-ownership"
 topic: "engineering"
 topic_label: "Engineering"
 question: "When is self-hosting and open-source infrastructure worth the operational cost?"
 status: "active"
 confidence: "medium-high"
-position: "Self-host when durable control or workflow gains outweigh ongoing upkeep and recovery risks; keep failure-sensitive services managed."
-implication: "Before adopting a self-hosted service, identify the concrete control or workflow gain and confirm you can sustain its maintenance and recovery. Keep essential communications on a dependable alternative when an outage would block contact."
+position: "Self-host when durable control or workflow gains justify upkeep and recovery; avoid it for failure-sensitive services without a dependable fallback."
+implication: "Before self-hosting, name the specific control or workflow benefit and assess whether you can maintain and recover the service. Keep essential communications on a dependable alternative if an outage could block contact."
 updated_at: "2026-12-31"
 evidence_refreshed_at: "2026-12-31"
 has_recent_change: true
 counterarguments:
-  - "The maintenance and reliability burden can exceed the practical value; email is a clear limiting case because failure could prevent essential communication."
+  - "Managed services may be more practical when self-hosting adds more maintenance, complexity, or reliability risk than the control or workflow benefit is worth."
 conditions_that_change_answer:
-  - label: "Control or workflow value"
-    detail: "A concrete, durable gain in independence or workflow fit favors self-hosting; a marginal gain favors a managed service."
-  - label: "Operational capacity"
-    detail: "Sustainable maintenance and recovery capacity makes self-hosting more viable; complex stacks or ongoing troubleshooting weaken the case."
-  - label: "Failure impact"
-    detail: "If an outage could block essential communication, keep a dependable alternative or use a managed service."
+  - label: "Service criticality"
+    detail: "If an outage could block essential communication, favor a dependable managed option or maintain a reliable alternative."
+  - label: "Workflow value"
+    detail: "A substantial, specific workflow improvement can justify more operational effort than control or independence alone."
+  - label: "Maintenance burden"
+    detail: "If the service requires complex stacks or continual troubleshooting, the case for self-hosting weakens."
+  - label: "Privacy and convenience"
+    detail: "When reducing reliance on another provider matters more, self-hosting may be worth added setup and maintenance; when convenience dominates, it may not be."
 open_questions:
-  - "What recovery time and maintenance effort can the operator reliably sustain for the specific service?"
+  - "How often do the concrete workflow gains from self-hosted systems outweigh the maintenance and recovery costs in practice?"
 evidence:
   - id: "clm-833cdeb90e"
     role: "support"
@@ -31,22 +33,26 @@ evidence:
     url: "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/"
     domain: "viceconsole.fyi"
     captured_at: "2026-10-16"
-    why_it_matters: "It directly supports treating self-hosting as selective, with complexity and upkeep weighed against practical value."
-  - id: "clm-a585fdb37c"
+    why_it_matters: "It directly supports treating self-hosting as selective when complexity, reliability risk, or upkeep exceeds practical value."
+  - id: "clm-3cf1f7a8c6"
+    role: "support"
+    title: "Home Servers, Self-Hosting, and Private Networks"
+    url: "https://news.ycombinator.com/item?id=49985548"
+    domain: "news.ycombinator.com"
+    captured_at: "2026-10-09"
+    why_it_matters: "It captures the core trade-off between control and independence on one side and ongoing maintenance on the other."
+  - id: "clm-5c6cb75d8d"
     role: "support"
     title: "Building a Self-Hosted Remote Agentic Development System"
     url: "https://kudmitry.com/articles/self-hosted-software-development-factory/"
     domain: "kudmitry.com"
     captured_at: "2026-11-30"
-    why_it_matters: "It illustrates the value of using existing self-hosted services when they better fit the user's workflow than subscriptions or custom tools."
-  - id: "clm-fed1326452"
-    role: "boundary"
-    title: "Home Servers, Self-Hosting, and Private Networks"
-    url: "https://news.ycombinator.com/item?id=49985548"
-    domain: "news.ycombinator.com"
-    captured_at: "2026-10-09"
-    why_it_matters: "It shows that reducing provider reliance through a self-hosted control plane brings additional setup and maintenance trade-offs."
+    why_it_matters: "It provides a concrete example of a self-hosted setup enabling a distinctive development workflow."
 revisions:
+  - version: 12
+    date: "2026-12-31"
+    change_type: "strengthened"
+    summary: "The position is strengthened by evidence of concrete workflow gains from a self-hosted development system, while selective adoption and reliability limits remain central."
   - version: 11
     date: "2026-12-31"
     change_type: "strengthened"
@@ -93,6 +99,6 @@ revisions:
     summary: "Initial position: the evidence supports a selective, value-over-cost rule rather than a blanket preference for self-hosting."
 ---
 
-Self-hosting is a selective trade, not an all-or-nothing commitment: control and independence can be valuable, but they come with ongoing maintenance, and some services are not worth their complexity or reliability risk. The case is strongest when a self-hosted tool fits a meaningful workflow or offers control that a managed option does not.
+Self-hosting is a selective trade-off, not an all-or-nothing commitment. Control and independence can be worthwhile, and a self-hosted development setup can deliver a distinctive workflow; but those benefits must be weighed against ongoing maintenance, complexity, and recovery risk. Prefer existing, simple services over stacks that demand continual troubleshooting unless the additional control or workflow value is concrete.
 
-That benefit still has to clear the operational bar. A self-hosted control plane can reduce reliance on a provider while adding setup and upkeep, and a complex project may be achievable without being low-maintenance. For services where failure could prevent essential communication, the cost of an outage can outweigh the control gained.
+Reliability needs set a harder limit than preference: email is a poor candidate when failure could prevent essential communication. Conversely, a service whose outage is tolerable may justify self-hosting when its control or workflow gains are meaningful and its upkeep is sustainable. The decision should therefore turn on service criticality, practical value, and the availability of a fallback—not on openness or self-hosting as ends in themselves.
