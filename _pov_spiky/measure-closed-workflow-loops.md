@@ -10,6 +10,7 @@ topics:
 claim: "AI agents should be judged by whether they close human workflow loops, not by how many tasks they execute."
 implication: "Pilot an agent in a workflow with explicit handoffs and compare it with the existing process on completed outcomes, unresolved handoffs, and human rework—not just agent task counts."
 updated_at: "2026-12-08"
+evidence_refreshed_at: "2026-12-08"
 topic_contributions:
   - topic: "product"
     contribution: "Care-coordination outcomes depended on workflow design, governance, and defined ownership, not software alone."

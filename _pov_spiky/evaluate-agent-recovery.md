@@ -10,6 +10,7 @@ topics:
 claim: "Crash recovery is not reliability unless evals prove the agent resumes without duplicating or corrupting work."
 implication: "Add fault-injection cases to agent evaluations: interrupt runs before and after tool calls, then score whether recovery preserves task state and avoids repeated side effects. Compare results with uninterrupted runs."
 updated_at: "2026-12-06"
+evidence_refreshed_at: "2026-12-06"
 topic_contributions:
   - topic: "engineering"
     contribution: "Pi Durable checkpoints agent work and is designed to recover from crashes and continue across handoffs."

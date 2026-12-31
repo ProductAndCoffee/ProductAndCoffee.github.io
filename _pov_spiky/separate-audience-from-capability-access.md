@@ -10,6 +10,7 @@ topics:
 claim: "AI-built apps need capability-level access controls, not just audience-level sharing."
 implication: "Test whether an invited viewer can use only the app functions intended for them, especially when it connects to plugins or private services. Make publishing contingent on a review of both who can enter and what each role can do."
 updated_at: "2026-12-08"
+evidence_refreshed_at: "2026-12-08"
 topic_contributions:
   - topic: "product"
     contribution: "Sites combines multiple audience-sharing modes with connected apps and private-service tunnels, while making owners responsible for shared content."
