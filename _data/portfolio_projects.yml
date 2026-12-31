@@ -27,8 +27,8 @@
     technical: FastAPI gateway, FAISS vector cache, SQLite metadata, Next.js dashboard, and Docker Compose.
     ai: Demonstrates AI infrastructure patterns for semantic reuse, routing policy, and cost observability.
 
-- id: gistify
-  title: Gistify
+- id: signal-press
+  title: Signal Press
   status: featured
   rank: 20
   capability: AI Workflow
@@ -36,7 +36,7 @@
   one_liner: Firefox extension with article extraction, AI summaries, BYOK provider support, Markdown export, and auto-bookmarking.
   visibility: public
   include_on_portfolio: true
-  repository_url: https://github.com/ProductAndCoffee/Gistify
+  repository_url: https://github.com/ProductAndCoffee/signal-press
   role: Product design, browser extension execution
   timeline: 2026
   tags:
