@@ -1,49 +1,61 @@
 ---
 layout: pov_spiky
 pov: true
-title: "Crash recovery is not reliability unless evals prove the agent resumes without duplicating or corrupting work."
+title: "Crash recovery isn't reliability until repeated evals show resumed agents preserve state and don't replay unsafe side effects."
 id: "evaluate-agent-recovery"
 status: "active"
 topics:
   - "ai"
   - "engineering"
-claim: "Crash recovery is not reliability unless evals prove the agent resumes without duplicating or corrupting work."
-implication: "Add fault-injection cases to agent evaluations: interrupt runs before and after tool calls, then score whether recovery preserves task state and avoids repeated side effects. Compare results with uninterrupted runs."
-updated_at: "2026-12-06"
-evidence_refreshed_at: "2026-12-06"
+claim: "Crash recovery isn't reliability until repeated evals show resumed agents preserve state and don't replay unsafe side effects."
+implication: "Inject interruptions before and after tool calls, then run repeated trials that score task correctness, state preservation, and duplicate side effects against uninterrupted runs. Track whether each tool is safe to replay, and use consistency across trials—not just occasional success—as the recovery bar."
+updated_at: "2026-12-31"
+evidence_refreshed_at: "2026-12-31"
 topic_contributions:
   - topic: "engineering"
-    contribution: "Pi Durable checkpoints agent work and is designed to recover from crashes and continue across handoffs."
+    contribution: "Durable checkpoints enable restart, but tool-specific replay safety determines whether resuming can duplicate actions."
   - topic: "ai"
-    contribution: "Agent evaluation guidance tests multi-turn model-and-harness behavior using isolated trials, robust graders, and monitoring."
-why_they_connect: "Persistence carries agent state across failures, while evaluation provides a way to test whether that recovered state still produces correct outcomes."
+    contribution: "Product-specific evals and repeated-trial consistency measure whether recovery reliably achieves intended outcomes."
+why_they_connect: "Both topics show that restoring stored state is only useful when the system can repeat the full task without turning recovery into a new source of failure."
 where_it_breaks:
-  - "Fault-injection tests show no meaningful difference in correctness or side effects between resumed and uninterrupted runs."
-  - "The agent performs only read-only or naturally idempotent actions, so repeated work cannot cause material harm."
+  - "Fault-injection trials show no meaningful difference in correctness or side effects between resumed and uninterrupted runs."
+  - "The agent performs only read-only or naturally idempotent actions, so replay cannot cause material harm."
 evidence:
-  - id: "clm-653a4f03ad"
+  - id: "clm-a90e58b491"
     topic: "engineering"
     role: "contribution"
     title: "Pi Durable: A Durable, Extensible Harness for Long-Running Agents"
     url: "https://earendil.com/posts/pi-durable/"
     domain: "earendil.com"
     captured_at: "2026-10-02"
-    why_it_matters: "It describes checkpointed tasks and crash recovery, the engineering behavior whose reliability needs to be tested."
-  - id: "clm-184bcafb18"
+    why_it_matters: "It directly links restart behavior to persisted checkpoints and whether a tool is safe to rerun."
+  - id: "clm-580d4d821b"
     topic: "ai"
     role: "contribution"
     title: "A Practical Guide to Evaluating AI Agents"
     url: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
     domain: "anthropic.com"
     captured_at: "2026-11-17"
-    why_it_matters: "It provides evaluation methods for multi-turn agent behavior, including isolated trials, transcript review, and production monitoring."
+    why_it_matters: "It distinguishes one-time success from consistency across repeated trials, supporting a stronger recovery reliability test."
+  - id: "clm-195aa76871"
+    topic: "ai"
+    role: "contribution"
+    title: "AI Evals: Benchmarks vs. Product-Specific Tests"
+    url: "https://hamel.dev/blog/posts/evals-faq/what-are-llm-evals.html"
+    domain: "hamel.dev"
+    captured_at: "2026-11-17"
+    why_it_matters: "It grounds recovery tests in user-relevant outcomes such as selecting the correct item and confirming tool actions succeeded."
 revisions:
+  - version: 2
+    date: "2026-12-31"
+    change_type: "strengthened"
+    summary: "Durable-harness evidence clarifies that replay safety is tool-specific, while evaluation evidence supports testing recovery consistency across repeated trials."
   - version: 1
     date: "2026-12-06"
     change_type: "initial"
     summary: "Initial cross-topic synthesis connecting ai, engineering."
 ---
 
-Durable agent frameworks checkpoint model requests, tool calls, and other work so applications can recover from crashes and continue across conversations or handoffs. That extends an agent’s useful life, but also creates a new question: after interruption, does it know what has already happened? A resumed run that repeats a payment, overwrites a file, or skips a completed step can be worse than one that simply fails visibly.
+Persisting checkpoints makes unfinished work resumable, but replay behavior depends on whether a tool is safe to run again. That leaves a gap between surviving a crash and reliably completing the task: a resumed agent may repeat an external action or continue from corrupted state even when its process and transcript return intact.
 
-Agent evaluations already treat success as a multi-turn interaction between a model and its harness, and recommend isolated trials, transcript review, and ongoing monitoring. Applying that discipline to recovery makes durability a testable behavior rather than a reassuring architectural feature. The relevant unit is not just task completion, but completion across interruptions without harmful duplicate actions or lost state.
+Recovery therefore needs product-level evals that interrupt runs around tool calls and measure both outcomes and side effects across repeated trials. A single successful recovery can hide inconsistent behavior; repeated-trial consistency makes reliability visible, while tool-specific replay rules identify where recovery needs protection.

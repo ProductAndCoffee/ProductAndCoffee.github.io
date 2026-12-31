@@ -1,52 +1,56 @@
 ---
 layout: pov_living
 pov: true
-title: "Reliable AI depends more on a well-matched, continuously evaluated system than on model strength alone."
+title: "For deployed reliability, harness fit and ongoing evaluation matter more than model strength alone, though the right harness depends on capability."
 id: "ai/harnesses-and-evaluation"
 topic: "ai"
 topic_label: "AI"
 question: "What matters more for reliable AI systems: stronger models or better harnesses and evaluations?"
 status: "tentative"
 confidence: "low"
-position: "Reliable AI depends more on a well-matched, continuously evaluated system than on model strength alone."
-implication: "Compare model–harness combinations on a small set of realistic tasks with verifiable outcomes, then monitor and re-evaluate in production. Use more structure for weaker models and preserve autonomy when stronger models benefit from it."
-updated_at: "2026-12-29"
-evidence_refreshed_at: "2026-12-29"
+position: "For deployed reliability, harness fit and ongoing evaluation matter more than model strength alone, though the right harness depends on capability."
+implication: "Compare model–harness combinations on a small set of realistic tasks with verifiable outcomes, then monitor and re-evaluate them in production. Use more guidance for weaker models and allow stronger models more autonomy when tests support it."
+updated_at: "2026-12-31"
+evidence_refreshed_at: "2026-12-31"
 has_recent_change: true
 counterarguments:
-  - "Stronger models may perform better with greater autonomy, and the reported harness comparison covers only tested lower-tier models; it does not show that harnesses or evaluations generally matter more than model capability."
+  - "Model capability still sets important limits: in the reported lower-tier tests, first-party harnesses outperformed the minimal harness, and stronger models may benefit from less prescriptive scaffolding."
 conditions_that_change_answer:
   - label: "Model capability"
-    detail: "If a stronger model reliably succeeds with fewer constraints, prioritize capability and avoid harness choices that unnecessarily limit autonomy; weaker models may need more structure."
-  - label: "Task verifiability"
-    detail: "When outcomes can be checked reliably, evaluations can provide a strong basis for deployment decisions; where they cannot, confidence in measured reliability should fall."
-  - label: "System change"
-    detail: "Frequent model or environment changes increase the importance of continuous production monitoring and re-evaluation."
+    detail: "If a model is weak, structured presets may matter more; if it is strong, excessive harness decisions may constrain useful autonomy."
+  - label: "Task and outcome measurability"
+    detail: "Where outcomes are hard to verify or representative evaluation data is unavailable, evaluations provide less reliable guidance for choosing a model–harness setup."
+  - label: "Deployment drift"
+    detail: "If models or operating environments change, continuous monitoring and re-evaluation become more important than a one-time pre-deployment result."
 open_questions:
-  - "Across representative tasks and model tiers, how much does a maintained evaluation-and-harness improvement change real-world reliability compared with upgrading the model?"
+  - "Across representative tasks, how often do harness and evaluation improvements outperform upgrading the underlying model?"
 evidence:
-  - id: "clm-e5bc53537f"
-    role: "counter"
-    title: "Freehand: A Minimal Harness for Stronger AI Agents"
-    url: "https://microsoft.github.io/FreeHand/"
-    domain: "microsoft.github.io"
-    captured_at: "2026-12-05"
-    why_it_matters: "In the tested lower-tier models, first-party harnesses beat Freehand, showing that harness choice can affect results and that one minimal harness is not universally best."
-  - id: "clm-c8556312d0"
+  - id: "clm-d1a0af9a65"
     role: "support"
     title: "AI Evaluations for Reliable Deployment"
     url: "https://www.thoughtworks.com/en-in/insights/decoder/a/ai-evals"
     domain: "thoughtworks.com"
     captured_at: "2026-11-17"
-    why_it_matters: "It supports monitoring and re-evaluation because models and their operating environments can change."
+    why_it_matters: "It frames evaluation as a way to test goals and risks before deployment and monitor performance afterward."
+  - id: "clm-70fd3d63e8"
+    role: "support"
+    title: "Freehand: A Minimal Harness for Stronger AI Agents"
+    url: "https://microsoft.github.io/FreeHand/"
+    domain: "microsoft.github.io"
+    captured_at: "2026-12-05"
+    why_it_matters: "It supports matching the harness to model capability rather than applying one design universally."
   - id: "clm-d2a35211a1"
     role: "support"
     title: "A Practical Guide to Evaluating AI Agents"
     url: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
     domain: "anthropic.com"
     captured_at: "2026-11-17"
-    why_it_matters: "It grounds the recommendation to judge agents by verified outcomes rather than rigid action sequences."
+    why_it_matters: "It supports evaluating whether agents achieve verifiable goals without enforcing a single action sequence."
 revisions:
+  - version: 9
+    date: "2026-12-31"
+    change_type: "strengthened"
+    summary: "The existing system-level position is reinforced by evidence on continuous evaluation and capability-dependent harness design, while remaining tentative because direct comparative evidence is limited."
   - version: 8
     date: "2026-12-29"
     change_type: "strengthened"
@@ -81,6 +85,6 @@ revisions:
     summary: "Initial synthesis from 3 AI sources."
 ---
 
-The evidence favors treating reliability as a system property: evaluations can reveal whether a system meets goals and risks, and they need maintenance as models and environments change. For agents, tests should focus on verifiable outcomes rather than requiring one prescribed action sequence; a small realistic suite is a practical starting point.
+Reliability is a property of the whole deployed system, not just the model: evaluations can test whether a system meets its goals, surface risks, and track performance after launch. Since models and environments change, evaluation needs to continue in production rather than end at pre-deployment testing.
 
-Harness choice is capability-dependent, not a one-way contest between model strength and scaffolding. Presets appear to help weaker models, while stronger models may benefit from autonomy; in the cited lower-tier tests, first-party harnesses still outperformed Freehand. These findings support testing the combination, but do not establish a universal ranking of harnesses, evaluations, and model capability.
+Harness design is not one-size-fits-all. The evidence suggests weaker models can benefit from presets, while stronger models may do better with greater autonomy; in one reported comparison, first-party harnesses led a minimal harness on lower-tier models. That supports prioritizing fit and measurement over raw strength alone, but does not establish a universal ranking across models and tasks.

@@ -1,59 +1,65 @@
 ---
 layout: pov_living
 pov: true
-title: "Treat cryptographic migration and security verification as long-lead, accountable engineering work—not a deadline-driven retrofit."
+title: "Start cryptographic migration early, test compatibility and rollout mechanisms in production, and keep security-critical changes accountable to human review."
 id: "engineering/security-and-cryptography"
 topic: "engineering"
 topic_label: "Engineering"
 question: "How should engineering teams prepare for accelerating cybersecurity and post-quantum threats?"
 status: "active"
 confidence: "medium-high"
-position: "Treat cryptographic migration and security verification as long-lead, accountable engineering work—not a deadline-driven retrofit."
-implication: "Inventory cryptographic dependencies and replacement lead times, then prioritize hard-to-change systems and build migration mechanisms that are exercised in production. Require review of security-critical changes and assess how weaknesses across connected systems can combine."
-updated_at: "2026-12-29"
-evidence_refreshed_at: "2026-12-29"
+position: "Start cryptographic migration early, test compatibility and rollout mechanisms in production, and keep security-critical changes accountable to human review."
+implication: "Inventory cryptographic dependencies and replacement lead times, prioritizing systems that are difficult to change. Exercise migration mechanisms in production and review security-critical changes for how weaknesses could combine across connected systems."
+updated_at: "2026-12-31"
+evidence_refreshed_at: "2026-12-31"
 has_recent_change: true
 counterarguments:
-  - "The threat may not be immediate or widespread, and the evidence does not establish when AI or quantum advances will make cryptographic weaknesses practical; premature migration could divert effort from nearer-term risks."
+  - "A cryptographic threat can be significant without being immediate or widespread, so treating every system as an urgent replacement could overstate present risk; migration priority should reflect exposure and replacement timelines."
 conditions_that_change_answer:
   - label: "Replacement lead time"
-    detail: "Long procurement or deployment timelines strengthen the case for starting migration early; short, reversible replacement paths reduce the urgency."
-  - label: "Compatibility evidence"
-    detail: "Production testing that exposes broad incompatibility or operational risk should shift effort toward staged migration mechanisms and targeted prioritization."
-  - label: "Threat evidence"
-    detail: "Evidence that cryptographic weaknesses are becoming practical or widespread would increase urgency; evidence that the threat remains remote would support a measured, risk-ranked rollout."
+    detail: "Systems with long procurement or deployment cycles strengthen the case for starting migration well before a threat becomes practical."
+  - label: "Threat immediacy and reach"
+    detail: "Evidence that a threat is immediate or widespread would justify more urgent migration; limited or distant risk supports staged prioritization."
+  - label: "Compatibility and rollout readiness"
+    detail: "Poor compatibility or untested migration mechanisms increase the need for early production exercises; demonstrated readiness may reduce the urgency of preparatory work."
+  - label: "Connected-system exposure"
+    detail: "Evidence of weaknesses that can compound across connected systems would raise the priority of security review beyond cryptography alone."
 open_questions:
-  - "Which systems in the organization have the longest cryptographic replacement lead times, and what production tests would reveal whether they can migrate safely?"
+  - "Which deployed systems have cryptographic dependencies and replacement timelines long enough that migration must begin now?"
 evidence:
-  - id: "clm-8f4c4870e2"
-    role: "support"
-    title: "Why Post-Quantum Cryptography Migration Should Accelerate"
-    url: "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/"
-    domain: "unmitigatedrisk.com"
-    captured_at: "2026-12-03"
-    why_it_matters: "It directly supports measuring compatibility and exercising migration mechanisms in production."
-  - id: "clm-d4ac9b4da0"
+  - id: "clm-339913e7de"
     role: "support"
     title: "Interpreting the NSA’s Cryptography Upgrade Warning"
     url: "https://news.ycombinator.com/item?id=50730738"
     domain: "news.ycombinator.com"
     captured_at: "2026-12-03"
-    why_it_matters: "It explains why a significant but not immediate threat can still justify early migration."
+    why_it_matters: "The stated 10–20-year replacement horizon supports treating migration as long-lead work."
+  - id: "clm-cb240033ff"
+    role: "support"
+    title: "Why Post-Quantum Cryptography Migration Should Accelerate"
+    url: "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/"
+    domain: "unmitigatedrisk.com"
+    captured_at: "2026-12-03"
+    why_it_matters: "The DNSSEC example shows that deadlines and lead time alone may not complete migration."
   - id: "clm-9b5ab57621"
     role: "support"
     title: "How Connected-Car Security Flaws Enabled Remote Vehicle Control"
     url: "https://shubs.io/unlocking-any-car-from-x-brand-in-most-of-the-world/"
     domain: "shubs.io"
     captured_at: "2026-11-09"
-    why_it_matters: "It supports reviewing connected systems for chains of weaknesses rather than evaluating vulnerabilities only in isolation."
+    why_it_matters: "It grounds the recommendation to assess how individually overlooked weaknesses can compound across connected systems."
   - id: "clm-20efc20b81"
     role: "support"
     title: "AI Amplifies Engineering Culture; It Does Not Replace Accountability"
     url: "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools"
     domain: "iankduncan.com"
     captured_at: "2026-11-26"
-    why_it_matters: "It links security risk to inadequate verification and understanding of AI-generated code."
+    why_it_matters: "It links security risk from AI-generated code to inadequate verification and engineering accountability."
 revisions:
+  - version: 11
+    date: "2026-12-31"
+    change_type: "strengthened"
+    summary: "The position is strengthened by evidence that long replacement cycles and deadlines that fail to ensure completion make early, production-tested migration prudent, alongside accountable security review."
   - version: 10
     date: "2026-12-29"
     change_type: "strengthened"
@@ -96,6 +102,6 @@ revisions:
     summary: "Initial position: the claims support early, testable migration and accountable security practice, while distinguishing long-term preparation from an immediate threat."
 ---
 
-A threat need not be immediate or widespread to warrant action: some systems may take 10–20 years to replace, and a clear deadline with ample lead time may still fail to produce a completed migration. Teams should start by measuring compatibility and building and testing migration mechanisms in production, rather than assuming they can retrofit later.
+Cryptographic migration is long-lead engineering, not a task to defer until a threat is immediate: some systems may take 10–20 years to replace, and even a clear deadline with extensive lead time has not guaranteed completion. Teams should measure compatibility and exercise migration mechanisms in production rather than assume that plans or deadlines will produce a safe transition.
 
-Preparation also means treating security as a system-wide engineering responsibility. Connected weaknesses can compound into serious impact, while AI-generated code can increase risk when merged without verification or understanding. AI may also help uncover cryptographic weaknesses, though that possibility is an author’s view rather than a demonstrated timeline; neither it nor new tooling removes the need for accountable engineering judgment.
+Preparation also means treating security as a system property and preserving engineering accountability. Individually overlooked weaknesses can combine into severe outcomes, while unverified AI-generated code can introduce danger through failures of review and understanding. The case for early preparation is therefore strong, but it supports prioritized, verified migration—not indiscriminate emergency replacement.
