@@ -8,13 +8,13 @@ url: "https://productandcoffee.github.io"
 collections:
   pov_topics:
     output: true
-    permalink: /pov/topics/:name/
+    permalink: /signals/topics/:name/
   pov_living:
     output: true
-    permalink: /pov/topics/:path/
+    permalink: /signals/topics/:path/
   pov_spiky:
     output: true
-    permalink: /pov/spiky/:name/
+    permalink: /signals/bets/:name/
 
 exclude:
   - Gemfile
