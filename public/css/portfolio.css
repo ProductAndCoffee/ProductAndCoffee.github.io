@@ -188,7 +188,7 @@ body.portfolio-page {
 .portfolio-card-category {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--color-text-muted);
+  color: #0e7c86;
   text-transform: uppercase;
 }
 
